@@ -1,8 +1,4 @@
-/* =========================================================
-   OSNOVNI IZGLED STRANICE
-   - ostaje ista Rambo pozadina
-   - nema blur efekta
-   ========================================================= */
+/* baza stranice */
 
 body {
     margin: 0;
@@ -19,9 +15,7 @@ body {
 }
 
 
-/* =========================================================
-   GLAVNI NASLOV
-   ========================================================= */
+/* glavni naslov */
 
 h1 {
     color: #ffffff;
@@ -35,9 +29,7 @@ h1 {
 }
 
 
-/* =========================================================
-   OSTALI NASLOVI
-   ========================================================= */
+/* ostali naslovi */
 
 h2 {
     color: #ffffff;
@@ -53,11 +45,7 @@ h3 {
 }
 
 
-/* =========================================================
-   GLAVNI RASPORED
-   - lijevo Dodaj boravak
-   - desno pretraga, filteri i grafovi
-   ========================================================= */
+/*raspored*/
 
 .top-grid {
     display: grid;
@@ -77,9 +65,7 @@ h3 {
 }
 
 
-/* =========================================================
-   LIJEVA STRANA - DODAJ BORAVAK
-   ========================================================= */
+/* lijeva strana */
 
 .add-panel {
     min-width: 0;
@@ -105,9 +91,7 @@ h3 {
 }
 
 
-/* =========================================================
-   LABELI U FORMI
-   ========================================================= */
+/* labeli*/ 
 
 label {
     display: block;
@@ -119,9 +103,7 @@ label {
 }
 
 
-/* =========================================================
-   INPUTI, SELECT I TEXTAREA
-   ========================================================= */
+/* inputs, select i textarea */
 
 input,
 select,
@@ -143,8 +125,7 @@ textarea {
 }
 
 
-/* PROMJENA:
-   sva polja kod Dodaj boravak idu preko pune širine */
+/* polja unutar forme za dodavanje boravka */
 
 .add-panel input,
 .add-panel select,
@@ -155,8 +136,7 @@ textarea {
 }
 
 
-/* PROMJENA:
-   textarea je urednija i može se širiti samo dolje */
+/* textarea za opis boravka */
 
 textarea {
     min-height: 82px;
@@ -178,9 +158,7 @@ textarea:focus {
 }
 
 
-/* =========================================================
-   GUMBI
-   ========================================================= */
+/* gumbi*/
 
 button {
     padding: 10px 18px;
@@ -219,9 +197,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   DESNA STRANA
-   ========================================================= */
+/* desna strana */
 
 .right-panel {
     min-width: 0;
@@ -230,10 +206,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   PRETRAGA + FILTERI
-   - dvije kartice u jednom redu
-   ========================================================= */
+/* filteri i pretraga */
 
 .controls-grid {
     display: grid;
@@ -247,9 +220,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   KARTICE PRETRAGE I FILTERA
-   ========================================================= */
+/* kartice i pretraga */
 
 .control-card {
     box-sizing: border-box;
@@ -286,8 +257,7 @@ button:hover {
 }
 
 
-/* PROMJENA:
-   forma unutar kontrolne kartice nema dodatni okvir */
+/* forma kartice */
 
 .control-card form {
     margin: 0;
@@ -301,10 +271,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   PRETRAGA PO IMENU
-   - input i gumb u istom redu
-   ========================================================= */
+/* filter za ime */
 
 .search-row {
     display: grid;
@@ -322,10 +289,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   FILTERI I SORTIRANJE
-   - status i sortiranje jedan pokraj drugoga
-   ========================================================= */
+/* polja filtera */
 
 .filter-fields {
     display: grid;
@@ -347,11 +311,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   TRI GRAFA
-   - sva tri u jednom redu
-   - iste širine
-   ========================================================= */
+/* grafovi */
 
 .charts-grid {
     display: grid;
@@ -363,9 +323,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   KARTICE GRAFOVA
-   ========================================================= */
+/* kartice grafova */
 
 .chart-panel {
     box-sizing: border-box;
@@ -387,9 +345,7 @@ button:hover {
 }
 
 
-/* PROMJENA:
-   naslov svakog grafa malo manji
-   da sva tri lijepo stanu */
+/* manji naslovi u grafu*/
 
 .chart-panel h2 {
     margin-bottom: 10px;
@@ -400,9 +356,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   VELIČINA GRAFOVA
-   ========================================================= */
+/* veličina grafova */
 
 .chart-wrapper {
     position: relative;
@@ -421,9 +375,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   DONJI PREGLED BORAVAKA
-   ========================================================= */
+/* pregled boravaka */
 
 .pregled-sekcija {
     width: 100%;
@@ -433,10 +385,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   TABLICA BORAVAKA
-   - cijela ide horizontalno
-   ========================================================= */
+/* tablica boravaka */
 
 .boravci-table-wrapper {
     width: 100%;
@@ -456,9 +405,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   SAMA TABLICA
-   ========================================================= */
+/* tablica boravaka */
 
 .boravci-table {
     width: 100%;
@@ -469,9 +416,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   ZAGLAVLJE TABLICE
-   ========================================================= */
+/* zaglavlje tablice */
 
 .boravci-table thead {
     background:
@@ -492,9 +437,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   REDOVI TABLICE
-   ========================================================= */
+/* redovi redovi tablice */
 
 .boravci-table td {
     padding: 12px;
@@ -514,8 +457,7 @@ button:hover {
 }
 
 
-/* PROMJENA:
-   lagani hover bez promjene tvog vizualnog stila */
+/* hover efekt na redove tablice */
 
 .boravci-table tbody tr:hover {
     background:
@@ -523,9 +465,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   IME MAČKE U TABLICI
-   ========================================================= */
+/* ime u tablici */
 
 .ime-macke {
     color: #39fff1 !important;
@@ -536,10 +476,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   OPIS
-   - da ne proširi cijelu tablicu previše
-   ========================================================= */
+/* opisi u tablici */
 
 .opis-cell {
     max-width: 240px;
@@ -550,9 +487,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   STATUS
-   ========================================================= */
+/* status boravka u tablici */
 
 .status-badge {
     display: inline-block;
@@ -575,9 +510,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   AKCIJE - UREDI I OBRIŠI
-   ========================================================= */
+/* gumbi za akciju u tablici */
 
 .akcije-cell {
     white-space: nowrap;
@@ -664,9 +597,7 @@ button:hover {
 }
 
 
-/* =========================================================
-   IKONA KALENDARA
-   ========================================================= */
+/* ikone u kalendaru inputa tipa date */
 
 input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
@@ -677,9 +608,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 
-/* =========================================================
-   GUMB NATRAG NA STRANICI UREĐIVANJA
-   ========================================================= */
+/* gumb natrag */
 
 .back-link {
     display: inline-block;
@@ -715,10 +644,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 
-/* =========================================================
-   SREDNJI EKRANI
-   - grafovi prelaze u 2 + 1
-   ========================================================= */
+/* prilagodba za manje ekrane */
 
 @media (max-width: 1150px) {
 
@@ -743,10 +669,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 
-/* =========================================================
-   TABLET / UŽI EKRANI
-   - Dodaj boravak ide iznad desnog dijela
-   ========================================================= */
+/* tablet */
 
 @media (max-width: 900px) {
 
@@ -764,10 +687,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 
-/* =========================================================
-   MOBITEL
-   - sve ide jedno ispod drugoga
-   ========================================================= */
+/* mobilna */
 
 @media (max-width: 650px) {
 
