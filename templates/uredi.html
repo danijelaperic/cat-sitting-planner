@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Uredi boravak</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Uredi boravak</h1>
+
+    <form method="POST">
+
+        <label>Ime mačke:</label><br>
+        <input type="text" name="ime_macke" value="{{ boravak.ime_macke }}" required><br><br>
+
+        <label>Pasmina:</label><br>
+        <input type="text" name="pasmina" value="{{ boravak.pasmina }}" required><br><br>
+
+        <label>Spol:</label><br>
+        <input type="text" name="spol" value="{{ boravak.spol }}" required><br><br>
+
+        <label>Starost:</label><br>
+        <input type="number" name="starost" value="{{ boravak.starost }}" required><br><br>
+
+        <label>Datum dolaska:</label><br>
+        <input type="date" name="datum_dolaska" value="{{ boravak.datum_dolaska }}" required><br><br>
+
+        <label>Datum odlaska:</label><br>
+        <input type="date" name="datum_odlaska"
+               value="{{ boravak.datum_odlaska if boravak.datum_odlaska else '' }}"><br><br>
+
+
+        <label>Opis:</label><br>
+        <textarea name="opis">{{ boravak.opis if boravak.opis else '' }}</textarea><br><br>
+
+        <button type="submit">Spremi promjene</button>
+
+    </form>
+
+    <br>
+    <a href="/" class="back-link">Natrag na početnu</a>
+
+</body>
+</html>

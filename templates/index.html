@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cat Sitting Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- GLAVNI NASLOV -->
+    <h1>Cat Sitting Planner</h1>
+
+
+    <div class="top-grid">
+
+
+
+        <div class="add-panel">
+
+            <h2>Dodaj boravak</h2>
+
+            <form method="POST" action="/dodaj">
+
+                <label>Ime mačke:</label>
+                <input
+                    type="text"
+                    name="ime_macke"
+                    placeholder="Unesite ime mačke"
+                    required
+                >
+
+                <label>Pasmina:</label>
+                <input
+                    type="text"
+                    name="pasmina"
+                    placeholder="Unesite pasminu"
+                    required
+                >
+
+                <label>Spol:</label>
+                <input
+                    type="text"
+                    name="spol"
+                    placeholder="Muško / Žensko"
+                    required
+                >
+
+                <label>Starost:</label>
+                <input
+                    type="number"
+                    name="starost"
+                    placeholder="Unesite starost"
+                    required
+                >
+
+                <label>Datum dolaska:</label>
+                <input
+                    type="date"
+                    name="datum_dolaska"
+                    required
+                >
+
+                <label>Datum odlaska:</label>
+                <input
+                    type="date"
+                    name="datum_odlaska"
+                >
+
+                <label>Opis:</label>
+                <textarea
+                    name="opis"
+                    placeholder="Dodatne napomene..."
+                ></textarea>
+
+                <button type="submit">
+                    Dodaj boravak
+                </button>
+
+            </form>
+
+        </div>
+
+
+    
+
+        <div class="right-panel">
+
+
+         
+
+            <div class="controls-grid">
+
+
+               
+
+                <div class="control-card">
+
+                    <h3>Pretraži po imenu mačke</h3>
+
+                    <form method="GET" action="/">
+
+                        <div class="search-row">
+
+                            <input
+                                type="text"
+                                name="ime"
+                                value="{{ pretraga }}"
+                                placeholder="Unesite ime mačke"
+                            >
+
+                            <button type="submit">
+                                Pretraži
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                
+
+                <div class="control-card">
+
+                    <h3>Filteri i sortiranje</h3>
+
+                    <form method="GET" action="/">
+
+                        <div class="filter-fields">
+
+                            <div class="filter-field">
+
+                                <label>
+                                    Filtriraj po statusu:
+                                </label>
+
+                                <select name="status">
+
+                                    <option
+                                        value=""
+                                        {% if not odabrani_status %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Svi
+                                    </option>
+
+                                    <option
+                                        value="Nadolazeći"
+                                        {% if odabrani_status == "Nadolazeći" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Nadolazeći
+                                    </option>
+
+                                    <option
+                                        value="Aktivan"
+                                        {% if odabrani_status == "Aktivan" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Aktivni
+                                    </option>
+
+                                    <option
+                                        value="Završen"
+                                        {% if odabrani_status == "Završen" %}
+                                        selected
+                                        {% endif %}
+                                    >
+                                        Završeni
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="filter-field">
+
+                                <label>
+                                    Sortiraj po datumu dolaska:
+                                </label>
+
+                                <select name="sort">
+
+                                    <option value=""
+                                        {% if not odabrani_sort %}
+                                        selected
+                                        {% endif %}>Bez sortiranja
+                                    </option>
+
+                                    <option value="najraniji"
+                                        {% if odabrani_sort == "najraniji" %}
+                                        selected
+                                        {% endif %}>
+                                        Najraniji prvo
+                                        
+                                    </option>
+
+                                    <option value="najkasniji"
+                                        {% if odabrani_sort == "najkasniji" %}
+                                        selected
+                                        {% endif %}>
+                                        Najkasniji prvo
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit">
+                            Primijeni
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            
+
+            <div class="charts-grid">
+
+
+                
+
+                <div class="chart-panel">
+
+                    <h2>
+                        Pregled boravaka po statusu
+                    </h2>
+
+                    <div class="chart-wrapper">
+                        <canvas id="statusGraf"></canvas>
+                    </div>
+
+                </div>
+
+
+                
+
+                <div class="chart-panel">
+
+                    <h2>
+                        Pregled boravaka po spolu
+                    </h2>
+
+                    <div class="chart-wrapper">
+                        <canvas id="spolGraf"></canvas>
+                    </div>
+
+                </div>
+
+
+                
+
+                <div class="chart-panel">
+
+                    <h2>
+                        Boravci po mjesecu dolaska
+                    </h2>
+
+                    <div class="chart-wrapper">
+                        <canvas id="mjeseciGraf"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    
+
+    <div class="pregled-sekcija">
+
+        <h2>Pregled boravaka</h2>
+
+
+        <div class="boravci-table-wrapper">
+
+            <table class="boravci-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Ime mačke</th>
+                        <th>Pasmina</th>
+                        <th>Spol</th>
+                        <th>Starost</th>
+                        <th>Dolazak</th>
+                        <th>Odlazak</th>
+                        <th>Status</th>
+                        <th>Opis</th>
+                        <th>Akcije</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for boravak in boravci %}
+
+                    <tr>
+
+                        <td class="ime-macke">
+                            {{ boravak.ime_macke }}
+                        </td>
+
+                        <td>
+                            {{ boravak.pasmina }}
+                        </td>
+
+                        <td>
+                            {{ boravak.spol }}
+                        </td>
+
+                        <td>
+                            {{ boravak.starost }}
+                        </td>
+
+                        <td>
+                            {{ boravak.datum_dolaska }}
+                        </td>
+
+                        <td>
+                            {{ boravak.datum_odlaska }}
+                        </td>
+
+                        <td>
+
+                            <span class="status-badge">
+                                {{ boravak.status_boravka }}
+                            </span>
+
+                        </td>
+
+                        <td class="opis-cell">
+                            {{ boravak.opis }}
+                        </td>
+
+                        <td class="akcije-cell">
+
+                            <a
+                                class="edit-link"
+                                href="/uredi/{{ boravak.id }}"
+                            >
+                                ✎ Uredi
+                            </a>
+
+                            <a
+                                class="delete-link"
+                                href="/obrisi/{{ boravak.id }}"
+                            >
+                                🗑 Obriši
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+<footer class="footer">
+    <p> 2026 Cat Sitting Planner </p>
+</footer>
+   
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script>
+
+    
+
+        const ctx = document.getElementById("statusGraf");
+
+        new Chart(ctx, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Aktivni",
+                    "Nadolazeći",
+                    "Završeni"
+                ],
+
+                datasets: [{
+
+                    label: "Broj boravaka",
+
+                    data: [
+                        {{ broj_aktivnih }},
+                        {{ broj_nadolazecih }},
+                        {{ broj_zavrsenih }}
+                    ],
+
+                    backgroundColor: [
+                        "#39fff1",
+                        "#ff2fd1",
+                        "#9b5cff"
+                    ],
+
+                    borderColor: [
+                        "#bffff9",
+                        "#ff9bea",
+                        "#d8c2ff"
+                    ],
+
+                    borderWidth: 2
+
+                }]
+            },
+
+            options: {
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom",
+
+                        labels: {
+
+                            color: "#ffffff",
+
+                            font: {
+                                size: 12,
+                                weight: "bold"
+                            },
+
+                            usePointStyle: true,
+                            pointStyle: "circle"
+
+                        }
+                    }
+                }
+            }
+
+        });
+
+
+        
+
+        const ctxSpol =
+            document.getElementById("spolGraf");
+
+        new Chart(ctxSpol, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Muški",
+                    "Ženski"
+                ],
+
+                datasets: [{
+
+                    label: "Broj boravaka",
+
+                    data: [
+                        {{ broj_muskih }},
+                        {{ broj_zenskih }}
+                    ],
+
+                    backgroundColor: [
+                        "#39fff1",
+                        "#ff2fd1"
+                    ],
+
+                    borderColor: [
+                        "#bffff9",
+                        "#ff9bea"
+                    ],
+
+                    borderWidth: 2
+
+                }]
+            },
+
+            options: {
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom",
+
+                        labels: {
+
+                            color: "#ffffff",
+
+                            font: {
+                                size: 12,
+                                weight: "bold"
+                            },
+
+                            usePointStyle: true,
+                            pointStyle: "circle"
+
+                        }
+                    }
+                }
+            }
+
+        });
+
+
+        
+
+        const ctxMjeseci =
+            document.getElementById("mjeseciGraf");
+
+        new Chart(ctxMjeseci, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Sij",
+                    "Velj",
+                    "Ožu",
+                    "Tra",
+                    "Svi",
+                    "Lip",
+                    "Srp",
+                    "Kol",
+                    "Ruj",
+                    "Lis",
+                    "Stu",
+                    "Pro"
+                ],
+
+                datasets: [{
+
+                    label: "Broj boravaka",
+
+                    data:
+                        {{ boravci_po_mjesecima | tojson }},
+
+                    backgroundColor: "#39fff1",
+
+                    borderColor: "#bffff9",
+
+                    borderWidth: 1
+
+                }]
+            },
+
+            options: {
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0,
+                            color: "#ffffff"
+                        },
+
+                        grid: {
+                            color:
+                                "rgba(255,255,255,0.15)"
+                        }
+
+                    },
+
+                    x: {
+
+                        ticks: {
+                            color: "#ffffff",
+                            autoskip: false,
+                            maxRotation: 0,
+                            minRotation: 0,
+                            font:{
+                                size: 10,
+                                weight: "bold"
+                            }
+                        },
+
+                        grid: {
+                            display: false
+                        }
+
+                    }
+
+                },
+
+                plugins: {
+
+                    legend: {
+
+                        position: "bottom",
+
+                        labels: {
+
+                            color: "#ffffff",
+
+                            font: {
+                                size: 12,
+                                weight: "bold"
+                            }
+
+                        }
+                    }
+                }
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
